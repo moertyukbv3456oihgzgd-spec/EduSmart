@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>EduSmart | منصة تعليمية</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, sans-serif;
+    direction:rtl;
+    background:linear-gradient(135deg,#f5f7fa,#c3cfe2);
+}
+
+/* الهيدر */
+header{
+    background:linear-gradient(90deg,#6a11cb,#2575fc);
+    color:#fff;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+nav a{
+    color:white;
+    margin:0 12px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* الأقسام */
+.section{
+    margin:40px auto;
+    padding:40px;
+    max-width:900px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:linear-gradient(135deg,#ffffff,#f1f1f1);
+    padding:25px;
+    margin:15px;
+    width:180px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* الأزرار */
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(90deg,#6a11cb,#2575fc);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* الفورم */
+form input{
+    width:70%;
+    padding:12px;
+    margin:10px auto;
+    display:block;
+    border-radius:25px;
+    border:1px solid #ccc;
+    text-align:center;
+}
+
+#result{
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>EduSmart</h1>
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#services">الخدمات</a>
+        <a href="#prices">الأسعار</a>
+        <a href="#contact">تواصل</a>
+    </nav>
+</header>
+
+<section id="home" class="section">
+    <h2>منصة تعليمية أونلاين</h2>
+    <p>تعلم من أفضل المدرسين من بيتك</p>
+    <button onclick="welcome()">ابدأ الآن</button>
+</section>
+
+<section id="services" class="section">
+    <h2>خدماتنا</h2>
+    <div class="cards">
+        <div class="card">كورس برمجة</div>
+        <div class="card">كورس رياضيات</div>
+        <div class="card">كورس فيزياء</div>
+    </div>
+</section>
+
+<section id="prices" class="section">
+    <h2>الأسعار</h2>
+    <ul>
+        <li>كورس واحد: 300 جنيه</li>
+        <li>كورسَين: 500 جنيه</li>
+        <li>كل الكورسات: 800 جنيه</li>
+    </ul>
+</section>
+
+<section id="contact" class="section">
+    <h2>تواصل معنا</h2>
+    <form onsubmit="return validateForm()">
+        <input type="text" id="name" placeholder="الاسم">
+        <input type="email" id="email" placeholder="البريد الإلكتروني">
+        <button type="submit">إرسال</button>
+    </form>
+    <p id="result"></p>
+</section>
+
+<script>
+function welcome(){
+    alert("أهلاً بك في منصة EduSmart");
+}
+
+function validateForm(){
+    let name=document.getElementById("name").value;
+    let email=document.getElementById("email").value;
+    let result=document.getElementById("result");
+
+    if(name==="" || email===""){
+        result.innerHTML="من فضلك أدخل جميع البيانات";
+        result.style.color="red";
+        return false;
+    }
+
+    result.innerHTML="تم الإرسال بنجاح";
+    result.style.color="green";
+    return false;
+}
+</script>
+
+</body>
+</html>
